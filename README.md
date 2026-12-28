@@ -8,7 +8,7 @@
 ![PWA](https://img.shields.io/badge/Offline-PWA%20%2B%20IndexedDB-f59e0b?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
 
-**Live Demo:** [aegis-kk.pages.dev](https://aegis-kk.pages.dev/) &nbsp;•&nbsp; **Mirror:** [kunalthedev-11.github.io/personal-website](https://kunalthedev-11.github.io/personal-website/)
+**Live Demo:** [aegis-kk.pages.dev](https://aegis-kk.pages.dev/) &nbsp;•&nbsp; **Mirror:** [kunalthedev-11.github.io/aegis-vault](https://kunalthedev-11.github.io/aegis-vault/)
 
 > **Honest security note:** Aegis Vault is a solo, open-source, **unaudited** project built on the browser's native Web Crypto API. Do not treat any unaudited software as unbreakable—review the [Threat Model & Limitations](#honest-threat-model--limitations) below and always keep offline `.aegis.json` backups.
 
