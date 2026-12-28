@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest a new feature, polish improvement, or refinement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe your use case clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed idea
+      description: How should it work while keeping existing v1 vault data compatible?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Compatibility check
+      options:
+        - label: Should keep zero plaintext on server/disk
+        - label: Should stay compatible with existing v1 vaults & backups

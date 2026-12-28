@@ -1,0 +1,26 @@
+# Secrets, environment files & Firebase local state
+.env
+.env.*
+.firebase/
+firebase-debug.log
+firestore-debug.log
+*.pem
+*.key
+
+# NEVER commit personal backups, offline archives, or recovery kits!
+*.aegis.json
+aegis-vault-backup-*.json
+aegis-vault-recovery-kit-*.txt
+aegis-vault-offline-archive-*.html
+aegis-journal-plaintext-*
+
+# Dependencies & tooling
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
