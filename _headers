@@ -1,94 +1,22 @@
-# ============================================================================
-# Aegis Vault — hardened headers for Cloudflare Pages
-# Place at: public/_headers (copied to dist/_headers on build)
-# ============================================================================
-
-# ---------------------------------------------------------------------------
-# Global — applies to every response
-# ---------------------------------------------------------------------------
 /*
-  # --- Transport ---
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  upgrade-insecure-requests
-
-  # --- Clickjacking / framing ---
   X-Frame-Options: DENY
-
-  # --- MIME / content sniffing ---
   X-Content-Type-Options: nosniff
-  X-Permitted-Cross-Domain-Policies: none
-
-  # --- Referrer / prefetch / legacy ---
   Referrer-Policy: no-referrer
   X-DNS-Prefetch-Control: off
-  X-XSS-Protection: 0
-
-  # --- Cross-origin isolation (COOP + COEP + CORP) ---
   Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; frame-src https://website-f091e.firebaseapp.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
 
-  # --- Feature policy ---
-  Permissions-Policy: accelerometer=(), ambient-light-sensor=(), attribution-reporting=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), clipboard-read=(), clipboard-write=(self), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), interest-cohort=(), keyboard-map=(self), magnetometer=(), microphone=(self), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(), usb=(), web-share=(self), xr-spatial-tracking=()
-
-  # --- CSP reporting endpoint ---
-  Reporting-Endpoints: csp="https://aegis-kk.pages.dev/csp-report"
-  Report-To: {"group":"csp","max_age":604800,"endpoints":[{"url":"https://aegis-kk.pages.dev/csp-report"}]}
-
-  # --- Content Security Policy ---
-  # NOTE: 'sha256-...' placeholders below MUST be replaced by your build step.
-  #       See "Build-time hash generation" section in the notes after this file.
-  #       If you keep Google Fonts instead of self-hosting, re-add:
-  #         style-src  ... https://fonts.googleapis.com
-  #         font-src   ... https://fonts.gstatic.com
-  #       If you keep Firebase Auth's hosted iframe flow, re-add:
-  #         frame-src  https://website-f091e.firebaseapp.com
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-REPLACE_MAIN_BUNDLE' 'sha256-REPLACE_FIREBASE_CONFIG' 'sha256-REPLACE_OTHER_INLINE'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com wss://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types dompurify default; report-to csp; report-uri https://aegis-kk.pages.dev/csp-report
-
-# ---------------------------------------------------------------------------
-# HTML — never let a decrypted preview or auth state be cached by a proxy
-# ---------------------------------------------------------------------------
 /
-  Cache-Control: private, no-cache, must-revalidate
-  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: public, max-age=0, must-revalidate
 
 /index.html
-  Cache-Control: private, no-cache, must-revalidate
-  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: public, max-age=0, must-revalidate
 
-# ---------------------------------------------------------------------------
-# Service worker — must always revalidate so updates ship
-# ---------------------------------------------------------------------------
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
 
-# ---------------------------------------------------------------------------
-# Manifest
-# ---------------------------------------------------------------------------
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=3600
-
-# ---------------------------------------------------------------------------
-# Hashed build assets (Vite emits /assets/* with content hashes)
-# ---------------------------------------------------------------------------
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  Cross-Origin-Resource-Policy: same-origin
-
-# ---------------------------------------------------------------------------
-# Fonts / images if self-hosted (recommended — stops Google IP leak)
-# ---------------------------------------------------------------------------
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-  Cross-Origin-Resource-Policy: same-origin
-
-# ---------------------------------------------------------------------------
-# Optional: dedicated logout / panic-lock route.
-# Clear-Site-Data only works on a navigation response, so point your
-# "Lock" button at a real route (e.g. /lock) that returns this header,
-# then redirects back to /.  Uncomment when the route exists.
-# ---------------------------------------------------------------------------
-#/lock
-#  Clear-Site-Data: "cache", "cookies", "storage"
-#  Cache-Control: no-store
